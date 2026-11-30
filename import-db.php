@@ -9,7 +9,9 @@ if (!$token || ($_GET['token'] ?? '') !== $token) {
 
 $payload = getenv('IMPORT_DB_B64') ?: '';
 if ($payload === '') {
-    $payload = (getenv('IMPORT_DB_B64_A') ?: '') . (getenv('IMPORT_DB_B64_B') ?: '');
+    $payload = (getenv('IMPORT_DB_B64_A') ?: '')
+             . (getenv('IMPORT_DB_B64_B') ?: '')
+             . (getenv('IMPORT_DB_B64_C') ?: '');
 }
 if ($payload === '') {
     http_response_code(400);
