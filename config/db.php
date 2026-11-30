@@ -3,23 +3,29 @@
 // ARQUIVO: config/db.php
 // O QUE FAZ: Conecta o PHP ao banco de dados MySQL
 // ============================================================
-// Este arquivo é incluído por todos os outros arquivos
-// que precisam falar com o banco de dados.
-// ============================================================
+
+$mysqlHost = getenv('MYSQLHOST') ?: 'localhost';
+$mysqlPort = getenv('MYSQLPORT') ?: '3306';
+$mysqlUser = getenv('MYSQLUSER') ?: 'root';
+$mysqlPass = getenv('MYSQLPASSWORD') ?: '';
+$mysqlDb   = getenv('MYSQLDATABASE') ?: 'norion_crm';
 
 $conexao = mysqli_connect(
-    'localhost',    // Endereço do servidor MySQL (no XAMPP é sempre localhost)
-    'root',         // Usuário do MySQL (no XAMPP o padrão é root)
-    '',             // Senha do MySQL (no XAMPP padrão é vazia, sem senha)
-    'norion_crm'    // Nome do banco de dados que vamos criar
+    $mysqlHost,
+    $mysqlUser,
+    $mysqlPass,
+    $mysqlDb,
+    (int)$mysqlPort
 );
 
-// Verificando se a conexão funcionou
 if (!$conexao) {
-    // Se der erro, para tudo e mostra a mensagem de erro
     die("Erro de conexão: " . mysqli_connect_error());
 }
 
-// Garante que acentos e caracteres especiais funcionem
 mysqli_set_charset($conexao, "utf8mb4");
+
+// ── Chave da Google Places API ──
+// Usada pelo módulo de Prospecção
+// NUNCA exponha esta chave em código público ou frontend JS
+define('GOOGLE_PLACES_KEY', getenv('GOOGLE_PLACES_KEY') ?: '');
 ?>
